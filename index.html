@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日本語自己紹介インタビュー</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Hiragino Kaku Gothic Pro', 'Meiryo', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        h1 {
+            color: #667eea;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2em;
+        }
+        
+        .intro {
+            background: #f0f4ff;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .question-section {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #fafafa;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .question-section:hover {
+            background: #f0f4ff;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.1);
+        }
+        
+        .question-number {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+        
+        .question {
+            font-size: 1.1em;
+            color: #333;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        
+        .example {
+            color: #666;
+            font-size: 0.9em;
+            margin-top: 8px;
+            padding-left: 40px;
+        }
+        
+        select, button {
+            padding: 10px 15px;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+        
+        select {
+            background: white;
+            width: 100%;
+            max-width: 300px;
+        }
+        
+        select:hover, select:focus {
+            border-color: #764ba2;
+            outline: none;
+        }
+        
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        button:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        .answer-input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+            margin-top: 10px;
+            transition: border-color 0.3s ease;
+        }
+        
+        .answer-input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .tip-box {
+            background: #fff9e6;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 30px;
+            border-left: 4px solid #ffd700;
+        }
+        
+        .tip-box h3 {
+            color: #d4a000;
+            margin-bottom: 10px;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .show-answer {
+            background: #e0e7ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            border-left: 3px solid #667eea;
+        }
+        
+        .choice-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .choice-btn {
+            padding: 8px 16px;
+            background: white;
+            border: 2px solid #667eea;
+            color: #667eea;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .choice-btn:hover {
+            background: #667eea;
+            color: white;
+        }
+        
+        .choice-btn.selected {
+            background: #667eea;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎤 日本語自己紹介インタビュー</h1>
+        
+        <div class="intro">
+            <p><strong>ようこそ!</strong> このインタビューリストを使って、日本語で自己紹介の練習をしましょう。各質問に答えて、楽しく会話してください。</p>
+        </div>
+        
+        <div class="question-section">
+            <div class="question">
+                <span class="question-number">1</span>
+                お名前は何ですか?
+            </div>
+            <input type="text" class="answer-input" placeholder="ここに答えを入力してください">
+            <div class="example">例: 私の名前は田中太郎です。</div>
+        </div>
+        
+        <div class="question-section">
+            <div class="question">
+                <span class="question-number">2</span>
+                どこから来ましたか?
+            </div>
+            <select onchange="showCountryAnswer(this.value)">
+                <option value="">国を選んでください</option>
+                <option value="アメリカ">アメリカ</option>
+                <option value="イギリス">イギリス</option>
+                <option value="中国">中国</option>
+                <option value="韓国">韓国</option>
+                <option value="オーストラリア">オーストラリア</option>
+                <option value="フランス">フランス</option>
+                <option value="ドイツ">ドイツ</option>
+                <option value="その他">その他</option>
+            </select>
+            <div id="countryAnswer" class="show-answer hidden"></div>
+            <div class="example">例: 私はアメリカから来ました。</div>
+        </div>
+        
+        <div class="question-section">
+            <div class="question">
+                <span class="question-number">3</span>
+                今、どこに住んでいますか?
+            </div>
+            <input type="text" class="answer-input" placeholder="都市名を入力してください">
+            <div class="example">例: 今、東京に住んでいます。</div>
+        </div>
+        
+        <div class="question-section">
+            <div class="question">
+                <span class="question-number">4</span>
+                お仕事は何ですか?
+            </div>
+            <div class="choice-buttons">
+                <button class="choice-btn" onclick="selectJob('学生')">学生</button>
+                <button class="choice-btn" onclick="selectJob('会社員')">会社員</button>
+                <button class="choice-btn" onclick="selectJob('教師')">教師</button>
+                <button class="choice-btn" onclick="selectJob('エンジニア')">エンジニア</button>
+                <button class="choice-btn" onclick="selectJob('医者')">医者</button>
+                <button class="choice-btn" onclick="selectJob('その他')">その他</button>
+            </div>
+            <div id="jobAnswer" class="show-answer hidden"></div>
+            <div class="example">例: 私は会社員です。/ 私は大学生です。</div>
+        </div>
+        
+        <div class="question-section">
+            <div class="question">
+                <span class="question-number">5</span>
+                趣味は何ですか?
+            </div>
+            <input type="text" class="answer-input" placeholder="あなたの趣味を入力してください">
+            <button onclick="showHobbyExamples()">趣味の例を見る</button>
+            <div id="hobbyExamples" class="show-answer hidden">
+                <strong>趣味の例:</strong><br>
+                読書(どくしょ)、映画鑑賞(えいがかんしょう)、料理(りょうり)、旅行(りょこう)、スポーツ、音楽(おんがく)、ゲーム、写真(しゃしん)
+            </div>
+            <div class="example">例: 私の趣味は読書と旅行です。</div>
+        </div>
+        
+        <div class="question-section">
+            <div class="question">
+                <span class="question-number">6</span>
+                日本語を勉強してどのくらいですか?
+            </div>
+            <select>
+                <option value="">期間を選んでください</option>
+                <option value="1ヶ月">1ヶ月</option>
+                <option value="3ヶ月">3ヶ月</option>
+                <option value="6ヶ月">6ヶ月</option>
+                <option value="1年">1年</option>
+                <option value="2年">2年</option>
+                <option value="3年以上">3年以上</option>
+            </select>
+            <div class="example">例: 日本語を勉強して6ヶ月です。</div>
+        </div>
+        
+        <div class="question-section">
+            <div class="question">
+                <span class="question-number">7</span>
+                どうして日本語を勉強していますか?
+            </div>
+            <input type="text" class="answer-input" placeholder="理由を書いてください">
+            <div class="example">例: 日本のアニメが好きだからです。/ 仕事で使いたいからです。</div>
+        </div>
+        
+        <div class="question-section">
+            <div class="question">
+                <span class="question-number">8</span>
+                日本に行ったことがありますか?
+            </div>
+            <button onclick="showJapanVisit('はい')">はい</button>
+            <button onclick="showJapanVisit('いいえ')">いいえ</button>
+            <div id="japanVisit" class="show-answer hidden"></div>
+            <div class="example">例: はい、2回行ったことがあります。/ いいえ、まだ行ったことがありません。</div>
+        </div>
+        
+        <div class="tip-box">
+            <h3>💡 会話のヒント</h3>
+            <p>✓ ゆっくり話してください<br>
+            ✓ わからない言葉があったら、「もう一度お願いします」と言いましょう<br>
+            ✓ 相手の目を見て話しましょう<br>
+            ✓ 笑顔で話すと印象が良いです!</p>
+        </div>
+    </div>
+    
+    <script>
+        function showCountryAnswer(country) {
+            const answerDiv = document.getElementById('countryAnswer');
+            if (country && country !== "") {
+                answerDiv.textContent = `答え方: 私は${country}から来ました。`;
+                answerDiv.classList.remove('hidden');
+            } else {
+                answerDiv.classList.add('hidden');
+            }
+        }
+        
+        function selectJob(job) {
+            const buttons = document.querySelectorAll('.choice-btn');
+            buttons.forEach(btn => btn.classList.remove('selected'));
+            event.target.classList.add('selected');
+            
+            const answerDiv = document.getElementById('jobAnswer');
+            answerDiv.textContent = `答え方: 私は${job}です。`;
+            answerDiv.classList.remove('hidden');
+        }
+        
+        function showHobbyExamples() {
+            const examplesDiv = document.getElementById('hobbyExamples');
+            examplesDiv.classList.toggle('hidden');
+        }
+        
+        function showJapanVisit(answer) {
+            const visitDiv = document.getElementById('japanVisit');
+            if (answer === 'はい') {
+                visitDiv.textContent = '答え方: はい、(回数)回行ったことがあります。どこに行きましたか?';
+            } else {
+                visitDiv.textContent = '答え方: いいえ、まだ行ったことがありませんが、行きたいです!';
+            }
+            visitDiv.classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
